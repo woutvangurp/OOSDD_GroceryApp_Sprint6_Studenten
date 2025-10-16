@@ -45,7 +45,8 @@ namespace Grocery.App.Views {
         }
 
         private async void DisplayAlert(string message = "Vul alle verplichte velden in") {
-            await Application.Current.MainPage.DisplayAlert("Fout", message, "OK");
+            if (Application.Current!.MainPage != null)
+                await Application.Current.MainPage.DisplayAlert("Fout", message, "OK");
         }
     }
 }
