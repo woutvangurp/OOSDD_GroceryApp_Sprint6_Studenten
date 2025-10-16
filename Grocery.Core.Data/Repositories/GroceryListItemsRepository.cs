@@ -67,7 +67,6 @@ namespace Grocery.Core.Data.Repositories
         }
 
         public GroceryListItem Add(GroceryListItem item) {
-            int rowsAffected;
             string inserQuery = $"INSERT INTO GroceryListItems(GroceryListId, ProductId, Amount) VALUES(@groceryListId, @productId, @amount) Returning RowId;";
             OpenConnection();
             using (SqliteCommand command = new(inserQuery, Connection)) {
